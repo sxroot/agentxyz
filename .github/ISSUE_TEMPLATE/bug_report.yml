@@ -1,0 +1,77 @@
+name: Bug report
+description: Report a reproducible problem in LMADF or repository documentation.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for reproducible bugs in the skill, references, templates, examples, or repository documentation.
+        Do not report security vulnerabilities here. Follow [SECURITY.md](https://github.com/sxroot/agentxyz/blob/main/SECURITY.md) instead.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and pull requests for a similar report.
+          required: true
+        - label: I removed secrets, credentials, and private information from the report.
+          required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Core skill instructions
+        - Operating playbook
+        - State and communication
+        - Engineering safety and verification
+        - Templates
+        - Evaluation scenarios
+        - Installation or host compatibility
+        - Repository documentation or metadata
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: LMADF version or commit
+      description: Identify the release or commit where you observed the problem.
+      placeholder: "For example: 2.0.0 or a commit SHA"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the behavior and why you believe it is incorrect.
+      placeholder: A clear, concise description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the relevant prompt, instructions, or sequence of actions. Use synthetic data.
+      placeholder: |
+        1. Start with...
+        2. Ask the agent to...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: What should have happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and context
+      description: Add relevant file paths, line references, sanitized logs, host/tool version, or screenshots.
+      render: text
+    validations:
+      required: false
