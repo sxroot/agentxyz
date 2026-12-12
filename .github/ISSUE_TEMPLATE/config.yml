@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/sxroot/agentxyz/security
+    about: Read SECURITY.md and use a private reporting channel. Do not post vulnerabilities publicly.

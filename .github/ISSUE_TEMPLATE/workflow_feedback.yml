@@ -1,0 +1,64 @@
+name: Workflow feedback
+description: Report confusing, impractical, or conflicting agent coordination guidance.
+title: "[Workflow feedback]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when LMADF guidance is difficult to apply in a real workflow, even if it is not a software bug.
+        Do not include private project information, credentials, or customer data.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Workflow area
+      options:
+        - Project intake and source of truth
+        - Roles and ownership boundaries
+        - Phase planning and dependencies
+        - Agent communication and handoffs
+        - Git branches and worktrees
+        - Persistent state and recovery
+        - Testing and independent verification
+        - Risk, approvals, and release
+        - Agent Dispatch and reporting
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Agent host or tool
+      description: Optional. Identify the coding agent or environment where you observed this.
+      placeholder: "For example: Codex, Copilot, Claude Code, Cursor"
+    validations:
+      required: false
+  - type: textarea
+    id: scenario
+    attributes:
+      label: What were you trying to do?
+      description: Describe the project situation using generic or synthetic details.
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: Where did the workflow become confusing or impractical?
+      description: Quote or link to the relevant public guidance when possible.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: What would improve the experience?
+      description: Suggest a clearer rule, example, or alternative workflow.
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence
+      description: Optional prompts, outputs, file references, or reproducible observations. Remove private data.
+      render: text
+    validations:
+      required: false
