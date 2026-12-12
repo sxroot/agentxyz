@@ -67,6 +67,18 @@ LMADF follows the open Agent Skills directory format: YAML frontmatter, a SKILL.
 - [Google Antigravity](https://antigravity.google/docs/skills)
 - [Gemini CLI Agent Skills](https://geminicli.com/docs/cli/skills/)
 
+## Community and contributions
+
+Agent XYZ welcomes thoughtful contributions, reproducible reports, and practical workflow feedback.
+
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+- [Issue templates](https://github.com/sxroot/agentxyz/issues/new/choose)
+- [Pull request template](.github/PULL_REQUEST_TEMPLATE.md)
+
+Please report suspected vulnerabilities privately using the process in [SECURITY.md](SECURITY.md), not through public issues.
+
 ## License
 
 MIT. See LICENSE.
