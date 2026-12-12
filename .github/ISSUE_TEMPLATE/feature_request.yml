@@ -1,0 +1,58 @@
+name: Feature request
+description: Propose an improvement to LMADF, its references, or project workflow.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Focus on the problem and desired outcome. A proposal is not automatically approved for implementation.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and pull requests for a similar proposal.
+          required: true
+        - label: I have described the user problem rather than only prescribing an implementation.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should be solved?
+      description: Who experiences the problem, and in what situation?
+      placeholder: Describe the current limitation or friction.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Explain what should become easier, safer, clearer, or more reliable.
+      placeholder: Describe the intended result without assuming a specific implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+      description: An optional idea for addressing the problem.
+      placeholder: Outline a possible approach, if you have one.
+    validations:
+      required: false
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility and trade-offs
+      description: Consider different agent hosts, small versus large projects, permissions, complexity, and maintenance cost.
+      placeholder: Note possible constraints or risks.
+    validations:
+      required: false
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example scenario
+      description: Provide a short, generic example that demonstrates the need.
+      placeholder: Use synthetic project names and data.
+    validations:
+      required: false
