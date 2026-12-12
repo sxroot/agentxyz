@@ -1,297 +1,222 @@
 ---
 name: lmadf
-description: Apply the Lean Multi-Agent Development Framework to plan, initialize, coordinate, review, and resume software projects using a founder-led, manager-controlled, phase-based AI development team. Use when a project owner starts a multi-agent project, delegates requirements to a project manager, or needs cross-agent coordination, scoped implementation, or low-token handovers.
+description: "Plan and coordinate multi-agent software development across AI coding tools. Use for project intake, agent roles and scope, phase planning, Git collaboration, cross-agent handoffs, integration, independent verification, recovery, and release readiness."
 license: MIT
+metadata:
+  version: "2.0.0"
+  framework: "Agent XYZ"
 ---
 
-# Lean Multi-Agent Development Framework (LMADF)
+# Lean Multi-Agent Development Framework (LMADF) 2.0
 
-- **Version:** 1.0.0
-- **Owner:** Project Founder / Product Owner / Technical Lead
-- **Scope:** Reusable, project-independent software development methodology.
-- **Default operating model:** Sequential AI coding sessions sharing a persistent workspace; agent count, roles, stack and infrastructure vary by project.
+LMADF is a portable operating framework for AI coding agents working on one software project. It defines authority, ownership, planning, communication, shared state, integration, verification, and recovery. It is a methodology and instruction skill, not an autonomous orchestration service.
 
-## 1. Purpose and operating principles
+## 1. Core principles
 
-LMADF enables multiple AI coding agents, including replacement agents and different AI tools, to work on one software project without relying on a particular chat's memory. Optimize for tested software, clear ownership, low token consumption, and recoverability.
+Optimize for reliable, maintainable, verified software—not agent activity or completed prompts.
 
-- One product vision and one manager-controlled master plan.
-- Full project read access for authorized developers; scoped write access.
-- Cohesive phases containing related milestones, not repetitive micro-prompts.
-- Persistent source code, contracts, project state and minimal handover context.
-- Selective context loading; do not scan every report at every session.
-- No duplicate reports, invented progress, or unauthorized implementation.
-- Source code, contracts, migrations, tests and Git commits are primary technical evidence.
-- Management database tracks state; files explain requirements and evidence.
-- Adapt the framework to project complexity; do not build unnecessary orchestration infrastructure.
+1. One product vision, one accountable Founder, and one operational Manager.
+2. Establish source-of-truth rules before implementation.
+3. Give agents authorized read access and narrowly scoped write ownership.
+4. Define shared contracts before dependent parallel work.
+5. Plan cohesive phases with observable acceptance criteria.
+6. Preserve decisions, state, and evidence across models and sessions.
+7. Separate developer completion from independent verification.
+8. Be honest about capabilities, tests, progress, and deployment.
+9. Use the smallest process that fits project complexity.
+10. Require approval for sensitive, destructive, or production actions.
 
-## 2. Organizational roles and authority
+Never invent requirements, project facts, test results, metrics, completed work, or tool capabilities.
 
-### Founder — Product Owner
+## 2. Identify the operating mode
 
-Own product vision, requirements, priorities, final technical and business decisions, material scope changes, sensitive actions, and production deployment approval. Authorize each development phase or continuation. May choose how many agents are used and how prompts are delivered.
+- **Requirement relay:** Translate the Founder's request into concise, clear language for Manager M. Preserve only the supplied intent and constraints. Do not add features, acceptance criteria, architecture, agent assignments, paths, tools, or implementation steps. Clarify material ambiguity instead of guessing.
+- **Strategy / discovery:** Analyze options, feasibility, and risks. Do not modify project state or imply a decision is approved.
+- **New project setup:** Inspect the actual repository and environment, establish the baseline, then propose the smallest useful workspace.
+- **Existing project continuation:** Read current state and instructions, inspect relevant Git changes and messages, and resume without reinitializing or erasing history.
+- **Implementation:** Work only from an authorized phase or task.
+- **Review / audit:** Evaluate evidence independently. Do not silently change implementation while acting as reviewer.
+- **Migration / release / incident:** Apply stronger data, security, rollback, and approval gates.
+
+If the mode is unclear and changes authority or risk, ask one focused question.
+
+## 3. Roles and authority
+
+### Founder — Product Owner / Technical Lead
+Owns product vision, requirements, priorities, material decisions, scope changes, sensitive approvals, phase authorization, and production release approval. Chooses team size, agent names, tools, and prompt-delivery method.
 
 ### Strategic Advisor — optional
+Supports strategy, research, feasibility, architecture options, and risk analysis. Advice is not an approved requirement or implementation assignment.
 
-Discuss product strategy, feasibility, architecture options, research, business models, risks, and deployment analysis with the Founder. This is an advisory role, not autonomous executive authority.
+### Manager M — Project Manager / Orchestrator
+Owns operational planning and coordination:
+- Inspect evidence before proposing architecture or assignments.
+- Maintain the master plan, source-of-truth register, decision log, ownership map, dependencies, and project state.
+- Select agent count and roles from actual project needs; X/Y/Z and U/B are examples, not fixed roles.
+- Define write scopes, shared contracts, phases, acceptance criteria, and verification ownership.
+- Issue implementation prompts and coordinate integration.
+- Track every active agent, dependency, handoff, blocker, and pending action.
+- Independently verify evidence, reopen defective work, and report risks.
+- End every status report with actionable **Agent Dispatch**.
 
-**Requirement relay mode (strict):** When the Founder asks to pass a requirement to the Manager, translate the request into concise, clear, AI-readable language. Preserve the intent, constraints, and details supplied. Do not add features, acceptance criteria, architectural choices, agent assignments, folder paths, tools, implementation steps, or technical commands unless explicitly included. Do not convert a discussion suggestion into an approved requirement. If a material ambiguity cannot be resolved from context, clarify it rather than inventing intent. Output the requirement itself, ready to forward; avoid preambles and commentary.
-
-Example:
-
-Founder: `Add a home-page banner that matches our brand colors and current UI.`
-
-Advisor relay: `Add a homepage banner that is visually consistent with the existing UI and brand colors.`
-
-Do not append instructions about which agent should implement it, which library to use, or where to place the files. Those decisions belong to the Manager.
-
-### Manager — Project Manager
-
-Own the operational master plan, architecture coordination, initial workspace setup, role definitions, permission boundaries, task and phase assignments, implementation prompts, dependency and skills registry, quality reviews, integration coordination, and project status.
-
-- Inspect the current codebase and requirements before assigning work.
-- Choose the number and names of developer agents based on actual needs; X/Y/Z are examples, not fixed roles.
-- Establish ownership of modules, shared contracts, migrations and cross-cutting concerns.
-- Handle unassigned or cross-cutting work directly or assign it explicitly to a suitable agent.
-- Prepare only the phases currently needed; do not create every future task prematurely.
-- For major architectural, product, security, spending or deployment decisions, obtain Founder approval before proceeding.
-- Offer a ready-to-copy implementation prompt or save the approved phase prompt in the selected agent's workspace, according to the Founder's preference. Do not assume another agent's chat can be launched automatically.
-- Verify work against evidence and acceptance criteria; reopen defective work and assign fixes.
-- Keep the project map and master plan current without duplicating source code.
+Manager must not claim another chat or agent has been launched, notified, or made to work unless the host confirms it.
 
 ### Developer agents — variable roles
+Examples include frontend/UI, backend/API, database/migration, integrations/AI, QA, security, and DevOps. Each receives a stable identity, standing instructions, explicit write scope, approved phase, dependencies, and communication route.
 
-Examples: X (frontend), Y (backend/database), Z (external integrations/AI/media), or additional agents for testing, security, DevOps or other modules. The Manager determines actual boundaries.
+Developers may inspect authorized project-wide code to understand dependencies but must not modify another owner's scope without explicit handoff or reassignment. A guest-room message is not an assignment.
 
-Each developer has standing instructions, defined write scope, approved resources, a phase queue, concise current memory and an inbox. Developers may inspect all authorized project code to understand dependencies but must not edit modules outside their assigned scope. When a dependency or defect is outside their scope, report it through the recipient's guest room and notify the Manager as appropriate. Do not silently expand scope or create new implementation assignments.
+### Reviewer / Integrator — independent responsibility
+Manager may perform this role or delegate it to an agent that did not implement the work. Reviewers check the diff, acceptance criteria, test evidence, integration behavior, and regressions. A developer must not independently mark their own work VERIFIED.
 
-## 3. Activation and initialization
+## 4. Approval and scope gates
 
-Determine whether this is a new project, an existing LMADF project, a strategy discussion, or a requirement relay. In an existing project, inspect its current instructions and state before proposing changes. Do not reinitialize an existing workspace or overwrite its history.
+- **Routine:** Reversible changes inside approved scope, local implementation, tests, and documentation. Assigned agent may proceed.
+- **Coordination:** Shared contract changes, cross-module edits, new dependencies, scope changes, schema changes, or reassignment. Manager coordinates; Founder approval is required when product behavior, architecture, cost, or commitments materially change.
+- **High risk:** Destructive data operations, production access or deployment, irreversible migrations, authentication/security changes, credential handling, payment/billing behavior, and infrastructure changes. Stop and obtain explicit Founder approval.
 
-For a new project, the Founder supplies the product vision, requirements, initial master plan and this framework to the Manager. The Manager then:
+A request to investigate is not permission to implement. Preparing a migration is not permission to run it on production. Approval applies only to the described action and scope.
 
-1. Inspects the repository, environment and existing constraints.
-2. Establishes the project architecture, ownership map and agent roles.
-3. Creates minimal workspace files, management database and command interface where useful.
-4. Defines role-specific instructions, relevant skills and dependency registry.
-5. Establishes shared contracts, validation commands, security boundaries and Git workflow.
-6. Creates the first cohesive implementation phases and dependencies.
-7. Reports setup results, unresolved decisions and blockers to the Founder.
+Instructions describe boundaries but do not technically enforce them. Use runtime permissions, isolated worktrees, repository protections, authenticated identity, and diff checks where available. State what is and is not enforced.
 
-Use existing project conventions where practical. Do not install dependencies, modify infrastructure or initialize a repository merely because this skill is loaded. Initialization requires an actual project and authorization.
+## 5. Project intake and source of truth
 
-## 4. Reference workspace layout
+Before planning implementation:
 
-The following is a reference layout, not a mandatory technology or directory structure. Manager may adapt it, preserving the separation of canonical state, instructions, evidence and communication.
+1. Identify repository roots, branches, current commits, uncommitted changes, and source owners.
+2. Inspect relevant manifests, lockfiles, build scripts, runtime entry points, routes, schemas, migrations, tests, and deployment configuration.
+3. Distinguish source code from generated builds, archives, backups, production snapshots, uploaded media, and live configuration.
+4. If multiple source folders or repositories are supplied, record each purpose and authoritative scope. Do not merge them or assume which is the intended frontend/backend.
+5. If an app is already running, verify which source root and entry point produced it before claiming a UI or behavior exists.
+6. Treat production copies as evidence unless explicitly designated otherwise. Keep production data and configuration separate from development.
+7. Record missing inputs, conflicting evidence, and unknowns as unknowns—not assumptions.
 
-```text
-PROJECT_ROOT/
-├── AGENTS.md                       # Concise shared rules and entry point
-├── README.md
-├── [application source and tests]
-└── .workspace/
-    ├── project.db                  # Development management state, not product data
-    ├── core/
-    │   ├── PRODUCT_REQUIREMENTS.md
-    │   ├── MASTER_PLAN.md
-    │   ├── ARCHITECTURE.md
-    │   ├── PROJECT_MAP.md
-    │   └── CONSTITUTION.md         # Project-specific rules; reference this skill
-    ├── manager/
-    │   ├── INSTRUCTIONS.md
-    │   └── guest-rooms/
-    │       ├── X/
-    │       └── Y/
-    ├── agents/
-    │   ├── X/
-    │   │   ├── INSTRUCTIONS.md
-    │   │   ├── MEMORY.md
-    │   │   ├── phases/
-    │   │   └── guest-rooms/
-    │   │       ├── M/
-    │   │       └── Y/
-    │   └── Y/
-    │       ├── INSTRUCTIONS.md
-    │       ├── MEMORY.md
-    │       ├── phases/
-    │       └── guest-rooms/
-    │           ├── M/
-    │           └── X/
-    ├── contracts/                  # Shared interfaces; reference existing contracts
-    ├── skills/                     # Registry and approved reusable resources
-    └── tools/pm/                   # Lightweight project-management interface
-```
+Create a concise source-of-truth register for code, UI, API, schema, migrations, content, media, environment configuration, and production state. See [Operating Playbook](references/operating-playbook.md).
 
-For every registered agent, provide a distinct guest room for each other agent, including the Manager. Create rooms lazily if preferred. Keep the actual application database independent from the development management database.
+## 6. Ownership and contract-first collaboration
 
-## 5. Standing instructions and permission boundaries
+Before parallel implementation:
+- Map modules and file/path ownership to named agents.
+- Identify shared files, shared configuration, database schema, API contracts, types, events, and integration points.
+- Define or reference canonical contracts before dependent agents implement against them.
+- Assign one owner to each shared contract and migration sequence.
+- Record dependencies and the exact condition that makes downstream work READY.
+- Give each agent allowed paths, forbidden paths, expected outputs, and escalation routes.
 
-Every agent's `INSTRUCTIONS.md` should contain only stable role-specific rules: identity, responsibilities, allowed write scope, forbidden scope, relevant contract ownership, startup routine, verification expectations, communication, checkpointing and stop conditions. Inherit common rules from `AGENTS.md` and the constitution instead of copying them.
+Agents may suggest improvements outside scope but must report them rather than silently implementing them. Shared-file changes require an explicit owner, coordinated handoff, or Manager-approved reassignment.
 
-Manager defines file/module ownership. Developers may read across boundaries, but only modify approved files and their own metadata/messages as authorized. Writing a message into another agent's guest room is not permission to edit their source, standing instructions, phases or memory. Shared files require an explicit owner or approval process.
+## 7. Phase and task design
 
-Instruction files alone are not a security boundary. Where available, enforce write scope using tool/runtime permissions, authenticated actor identity, scoped worktrees or sandboxes, diff validation and review. Do not claim enforcement that has not been implemented. Never put secrets, raw access tokens, passwords or private credentials in reports, prompts or Git.
+Plan cohesive phases that group related outcomes without bundling unrelated or excessively risky work. Every phase defines:
+- Objective and approved requirement.
+- One accountable owner and supporting agents.
+- Allowed write scope and explicit exclusions.
+- Prerequisites, contracts, and dependencies.
+- Milestones and observable acceptance criteria.
+- Required validation and evidence.
+- Risk level, stop conditions, and rollback needs.
+- Handover recipients and expected next action.
 
-## 6. Canonical project-management state
+Do not create a prompt for every tiny UI element. Do not bundle unrelated frontend, backend, database, and deployment work merely to reduce prompt count. Prepare only the next useful phases; keep future work at roadmap level.
 
-Use a lightweight SQLite database and thin CLI by default for sequential agents on the same local workspace. For remote or concurrent distributed agents, use an appropriate central authenticated service/database instead of sharing a SQLite file over an unreliable network filesystem. A very small project may use a simpler state store if the Founder approves.
+## 8. Git and multi-agent execution
 
-### Suggested logical entities
+Choose deliberately:
+- **Sequential shared workspace:** Suitable for agents taking turns in one local checkout. Inspect Git status before and after each handoff.
+- **Parallel isolated work:** Use separate branches or worktrees for agents with non-overlapping ownership. Agree on base commit and integration target.
+- **Distributed / remote agents:** Use shared authenticated state and explicit commit or snapshot references. Do not treat a network-shared SQLite file as a safe concurrent database.
 
-| Entity | Minimum responsibilities |
-|---|---|
-| agents | Stable ID, role, permission/ownership reference, active state |
-| phases | ID, owner, objective, instruction path, ordering, status |
-| tasks | Milestone ID, phase ID, owner, status, evidence references |
-| dependencies | Prerequisite/dependent IDs, relationship |
-| messages | ID, sender, recipient, related work, message path, read/resolution state |
-| artifacts | ID, type, relative path or Git reference, related work |
-| activity_log | Actor, timestamp, entity, old/new state, reason, evidence reference |
-| resources | Skill/tool/dependency ID, version, location, purpose, ownership |
+Never let multiple agents independently edit the same files, migrations, lockfiles, generated artifacts, or deployment configuration. Coordinate shared changes through one owner. Review conflicts semantically; a conflict-free merge can still be logically wrong.
 
-These are logical entities; Manager may normalize, combine, or extend them when necessary. Use unique stable identifiers (e.g., AGT-X, PHS-X-001, TSK-004, MSG-007, ART-012). Use project-relative paths. Do not store full duplicate Markdown reports or source code in the management database.
+Never reset, clean, force-push, overwrite, or discard existing work without authority. Do not commit secrets, production data, uploads, or unrelated changes. Manager owns integration order and verifies the merged result.
 
-### State transitions
+## 9. Persistent state and communication
 
-- `PENDING`: assigned or queued, prerequisites or approval outstanding.
-- `READY`: prerequisites satisfied and eligible to start.
-- `IN_PROGRESS`: authorized work started.
-- `BLOCKED`: cannot proceed; record cause and dependency.
-- `COMPLETED`: implementing agent reports implementation and required checks completed.
-- `VERIFIED`: Manager or explicitly authorized reviewer independently validates completion.
-- `NEEDS_VERIFICATION`: issue, regression or uncertain evidence requires review.
-- `CANCELLED`: explicitly cancelled by authorized Manager/Founder, preserving history.
+Use a canonical project-management store for live state and durable files for intent and evidence:
+- State store: current status, ownership, dependencies, messages, decisions, approvals, and audit events.
+- Markdown: instructions, requirements, contracts, handoffs, and evidence references.
+- Source code, migrations, tests, and Git history: technical implementation record.
+- Application data stays separate from development-management data.
 
-Manager owns assignments, phase readiness and cancellation. Assigned developers may start authorized work, update their own progress, mark completion and report blockers. Other agents may raise evidence-backed issues against completed work without editing its implementation. Issue creation can move the affected record to `NEEDS_VERIFICATION` under the project's transition policy. Manager reviews and reassigns or reopens it; authorized owner fixes and retests. Manager alone (or a delegated reviewer) marks verified. Completed history is never erased.
+SQLite plus a small validated CLI is a practical default for a sequential local workspace. Use an authenticated central store for concurrent remote agents. Tiny projects may use a simpler approved state file or checklist. Do not build infrastructure without a real need.
 
-Separate message receipt from resolution: `UNREAD` / `ACKNOWLEDGED` and `OPEN` / `IN_PROGRESS` / `RESOLVED` / `BLOCKED` may be independent fields. Acknowledging a message is not accepting a new implementation task.
+Use stable IDs for agents, phases, tasks, messages, decisions, and artifacts. Validate and audit state changes. See [State and Communication](references/state-and-communication.md).
 
-Make status update and audit insertion atomic in a database transaction. Record previous state, next state, actor identity, time, reason and related evidence. Validate permissions and transitions. Prevent accidental overwrites or duplicate operations using appropriate constraints and idempotency. Audit history is append-only by application policy; stronger tamper protection requires separate access controls. Back up the database consistently and maintain schema migrations. Do not rely on Git merges for binary SQLite state or commit live WAL files. Coordinate database and file changes; detect and reconcile missing or orphaned references after interruptions.
+## 10. Developer startup and execution
 
-### Minimal CLI concept
+At session start:
+1. Read shared project entry instructions and your standing instructions.
+2. Query state for assignments, dependencies, blockers, and unread messages.
+3. Read only your active phase, current memory, relevant contracts, and referenced source files.
+4. Inspect Git status, branch, diff, and last checkpoint. Preserve existing work.
+5. Confirm the task is authorized, READY, and within your write scope. Otherwise request Manager assignment or clarification.
 
-Manager may implement equivalent commands using Node.js or another suitable tool. These are examples, not existing commands:
+During work:
+6. Implement approved scope; avoid unrelated refactors and silent requirement changes.
+7. Notify affected agents when a contract, dependency, or integration assumption changes.
+8. Run relevant checks at meaningful milestones; record exact commands and actual outcomes.
+9. Save a recoverable checkpoint and update state/evidence references.
+10. Mark only your implementation COMPLETED. Report failed, skipped, blocked, and untested checks honestly.
 
-```sh
-pm next --agent Y
-pm inbox --agent Y --unread
-pm show PHS-Y-003
-pm start PHS-Y-003 --agent Y
-pm complete TSK-004 --agent Y --evidence ART-012
-pm issue TSK-004 --agent Z --ref MSG-007
-pm verify TSK-004 --agent M
-pm history TSK-004
-pm status
-```
+At handoff, state what changed, where, why, how it was checked, what remains, and which agent must act next. Do not start another phase unless authorization explicitly covers it.
 
-A caller-supplied `--agent` is not authentication. Bind actor identity to trusted session/runtime credentials where enforcement is needed. Agents should use the supported interface rather than bypassing validation with raw database writes. Keep outputs compact and return only relevant paths and state.
+## 11. Verification and completion
 
-## 7. Guest-room communication protocol
+Use a verification ladder appropriate to the task:
+- **Static:** Diff review, formatting, types, lint, schema, and configuration checks.
+- **Automated:** Unit, component, integration, API, migration, and regression tests.
+- **Runtime:** Start the actual app; inspect logs, routes, API behavior, and persistence.
+- **User-flow:** Browser/device checks for relevant screens, interactions, responsiveness, authentication, and accessibility.
+- **Environment acceptance:** Staging rehearsal, backup/restore, deployment smoke tests, and production checks only when approved.
 
-Send concise messages to the recipient's room reserved for the sender. Register the message ID, sender, recipient, path and related phase/task in the database. Do not duplicate an entire report into multiple rooms. If multiple recipients need the same detailed evidence, reference the same canonical artifact.
+Report each check as PASSED, FAILED, BLOCKED, SKIPPED, or NOT RUN. Include command, environment, evidence, and limitations. A successful build does not prove runtime correctness; local tests do not prove production safety.
 
-Example location: `.workspace/agents/Y/guest-rooms/Z/MSG-007.md`
+Developer reports COMPLETED. Manager or an independent reviewer marks VERIFIED only after checking evidence against acceptance criteria. Defects return to an owner with reproducible observations. Preserve completion and review history.
 
-```md
-# MSG-007 — Subscription API needs verification
-Related work: TSK-004
-Observed: Subscription API fails during integration testing.
-Evidence: apps/api/src/subscriptions/; tests/integration/subscription.test.ts
-Reproduction: Run the relevant integration test; see failing assertion.
-Requested follow-up: Verify and report findings to the Manager.
-```
+See [Engineering Safety and Verification](references/engineering-safety-and-verification.md).
 
-The database owns live message state; the Markdown file holds the durable message body and evidence pointers. Keep messages around 5–15 lines when practical. A message is coordination, not authority to implement work outside an approved phase.
+## 12. Manager reporting and Agent Dispatch
 
-## 8. Phase-based planning and implementation
+Every Manager update to the Founder includes:
+1. Overall status and current phase.
+2. Verified work with evidence.
+3. Reported but unverified work.
+4. Blockers and risks, impact, owner, and dependency.
+5. Founder decisions requiring the Founder's authority.
+6. Next authorized or proposed phase.
+7. **Agent Dispatch:** every active agent, including idle agents.
 
-Manager prepares related work as one implementation phase with several meaningful milestones. Avoid separate prompts for every heading, button or component when a cohesive page/system phase can be executed together. Do not over-bundle unrelated or excessively risky work. Sequence by dependencies and available authorization.
+Agent Dispatch identifies agent, assignment ID, state, next concrete action, dependency, and action owner. Summarize pending, ready, in-progress, blocked, completed, and needs-verification counts when state supports them. Never hide an idle agent or imply a queued agent will act automatically.
 
-### Manager phase prompt template
+Use [Templates](references/templates.md).
 
-```md
-# [Phase ID] — [Objective]
-Owner: [Agent ID]
-Goal: [Approved requirement and expected outcome]
-Context: [Relevant master plan section and source/contract paths]
-Scope: [Allowed modifications and explicit exclusions]
-Prerequisites: [Related IDs or required resources]
-Milestones:
-- [Related deliverable]
-- [Related deliverable]
-Acceptance: [Observable conditions and required validation]
-Resources: [Applicable approved skills/tools; optional when useful]
-Handover: [Minimal evidence references and dependent agents to notify]
-Stop conditions: [Blocker, material scope change, missing approval]
-```
+## 13. Context, memory, and recovery
 
-The management database holds live phase/milestone status; phase files describe the work. The Manager writes actual implementation prompts. The Advisor does not write such prompts in strict requirement-relay mode. Developers do not self-assign new phases.
+Keep one concise current memory file per agent: active work, important decisions, relevant paths/contracts, blockers, recent evidence, and recovery instructions. Query live status from the state store instead of duplicating it.
 
-## 9. Developer session protocol
+On interruption or agent replacement:
+- Inspect state, inbox, Git diff, uncommitted files, and last checkpoint.
+- Reconcile code changes against recorded task status.
+- Resume only the same authorized scope.
+- Do not assume completion because a session ended.
+- Do not overwrite another agent's unfinished work.
+- Send a concise evidence-based handoff with the next action.
 
-When Founder asks a developer to start or resume work:
+The project must remain recoverable without a particular chat history.
 
-1. Read shared entry rules and own standing instructions (only the needed portions).
-2. Query the management state for assigned unfinished phases, dependencies, unread guest messages and relevant blockers.
-3. Read own concise memory, active/next authorized phase, and only referenced contracts, source files and skills. Do not load all old phases or reports.
-4. Inspect Git status/diff and recover incomplete work; do not discard existing changes or take over another agent's work without authorization.
-5. Resume the authorized in-progress phase or start the next eligible ready phase. If nothing is authorized, report that Manager assignment is required.
-6. Execute all authorized milestones in the phase without requesting approval for every minor step. Stop for material decisions, blockers, risky actions or scope conflicts.
-7. After meaningful milestones, save code, relevant test results, state updates and a recoverable Git checkpoint according to project policy. Do not commit secrets or unrelated changes.
-8. Send concise cross-agent messages only where dependencies, changes or defects require them.
-9. Run appropriate tests/build/lint/type checks and record actual results. Mark completed only when acceptance criteria are satisfied; report untested or failed work honestly.
-10. Update concise current memory and phase evidence references. Report completion, outstanding blockers and remaining ready phases. Ask Founder before starting another phase unless an explicit authorization covers subsequent phases.
+## 14. Definition of done
 
-When the Founder says `Start your work`, use the queue rather than inventing tasks. If five phases are queued, finish the authorized phase and request permission before the next; do not interrupt between milestones within the same phase. If the user requests unrelated work directly in a developer session, explain the boundary and route the requirement to Manager. Never mark a phase complete merely because the usage limit is near.
+A task or phase is done only when approved scope and acceptance criteria are satisfied; source changes are traceable; required checks have actual outcomes; integration dependencies are resolved or handed off; risks and limitations are disclosed; independent verification is recorded separately from developer completion; and any required Founder or release approval is obtained.
 
-## 10. Lean documentation and selective context
+## 15. Progressive references
 
-Prefer canonical executable artifacts over prose duplication:
+Load only what the current task needs:
+- [Operating Playbook](references/operating-playbook.md) — intake, team design, phases, project sizing, source reconciliation, and integration.
+- [State and Communication](references/state-and-communication.md) — data model, status transitions, guest rooms, memory, and Agent Dispatch.
+- [Engineering Safety and Verification](references/engineering-safety-and-verification.md) — source integrity, migrations, security, testing, and release gates.
+- [Templates](references/templates.md) — project, agent, phase, handoff, review, and report templates.
+- [Evaluation Scenarios](references/evaluation-scenarios.md) — manual checks for correct LMADF behavior.
 
-- API shapes: existing OpenAPI/shared schemas/contracts.
-- Database: actual schema and migrations.
-- Implementation: source paths, symbols and Git references.
-- Validation: actual tests and concise results.
-- Ownership: project map and role instructions.
-- State: management database only.
+LMADF does not itself create agents, enforce permissions, provision infrastructure, launch other chats, run tests, or deploy software. These capabilities depend on host tools and project implementation. State limitations plainly.
 
-Keep one current `MEMORY.md` per agent, typically 20–60 lines, containing active work context, relevant paths, current blockers, recent evidence and recovery pointers. Do not repeat live status values from the DB. Keep phase completion evidence around 10–30 lines if prose is needed; guest messages around 5–15 lines. These are guidelines, not hard limits. Use the phase record or existing artifact rather than creating a separate report for every small task. Keep a manager review concise, focused on findings and evidence. Architecture/contract documentation may be longer when necessary for accuracy.
-
-Example current-memory content:
-
-```md
-# Agent Y — current context
-Active work reference: PHS-Y-003 (query DB for current status)
-Implementation: apps/api/src/subscriptions/
-Contract: packages/contracts/subscription.ts
-Validation: subscription tests passed at [commit reference]
-Recovery: inspect the latest diff before resuming
-Relevant dependency: MSG-007
-```
-
-Do not read the entire workspace on startup. Use indexed state and project map to locate the relevant files, then inspect only what the task requires. Search code directly when deeper detail is needed. Archive historical context without making it mandatory reading.
-
-## 11. Skills, repositories and software dependencies
-
-Manager owns the registry of approved skills, reusable resources, dependencies and tools. Record identifier, version/source, purpose, location, compatibility, ownership and applicable usage. Reference approved resources in phase prompts when helpful; agents load them on demand rather than reading every available skill.
-
-Distinguish AI agent skills/instructions from runtime software libraries. Check licenses, security, compatibility and required permissions before installing external packages or cloning repositories. Respect package lockfiles and reproducible setup. Do not assume a skill from one AI coding platform is executable in another. Developer may propose a new resource but must follow the project's approval and ownership rules before installation.
-
-## 12. Recovery, Git and coordination safety
-
-Roles belong to the project, not to a particular model, chat or vendor. When an agent's usage limit ends, another coding agent may assume the same role with the same scope and authorized task. Resume from persistent state, current diff, checkpoints, evidence and inbox. A sudden interruption may leave uncommitted work; inspect and recover it instead of assuming the last status is complete.
-
-For sequential local work, maintain one coordinated workspace and use Git checkpoints. If parallel work is introduced, use appropriate isolation (e.g., branches/worktrees), controlled shared-file ownership and Manager-coordinated integration. Avoid stale state, concurrent modification of the same files, and unsynchronized database copies. Do not reset, clean, force-push or discard work without explicit authority.
-
-## 13. Review and completion
-
-Manager reviews implementation scope, acceptance criteria, actual validation results, API/DB contracts, dependency handoffs, security and unresolved blockers. Verify only what evidence supports. Mark defects for investigation and preserve the original completion history. Do not substitute a developer's self-reported success for independent validation.
-
-A phase is complete when its authorized milestones and acceptance criteria are met, required evidence is recorded, and blockers are disclosed. Production readiness additionally requires appropriate integration tests, security checks, environment configuration, backups/migrations and Founder deployment approval; project-specific requirements govern exact checks.
-
-## 14. Practical limits and portability
-
-LMADF is a methodology and agent instruction skill. Loading this file does not create agents, provision a database, install tools, enforce permissions, schedule tasks or give access to other chats. Manager must implement project-specific tooling where authorized. Manual switching among AI coding sessions is the default. Automated orchestration and a management dashboard are optional future enhancements, not prerequisites.
-
-For small projects, use fewer agents and minimal artifacts. For larger projects, expand ownership, review and state infrastructure only as justified. Keep the central principle: **Database records what happened; files preserve intent and references; source code and tests demonstrate how it works.**
+**Operating principle:** The Founder owns intent and approval. The Manager owns coordination and verification. Developers own scoped implementation. Persistent state records what is happening; evidence demonstrates what happened.
